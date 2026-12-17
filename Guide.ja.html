@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アカネの配信スタジオ｜使い方</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#131119;color:#eae7ed;font:16px/1.8 -apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-break:strict;overflow-wrap:anywhere}main{margin:auto;max-width:905px;padding:26px clamp(18px,5vw,60px) 90px}h1{font-size:clamp(21px,4vw,31px);line-height:1.4;letter-spacing:-.04em;margin:0 0 16px}h2{margin:42px 0 10px;padding-top:19px;border-top:1px solid #4e434c;font-size:23px;color:#fff4ec}a,summary{color:#ffad96;text-underline-offset:4px}summary{cursor:pointer}strong{color:#fff}img{max-width:100%;height:auto;display:block;border-radius:8px;border:1px solid #3e3542}img[src$=".gif"]{width:100%}td,th{text-align:left;padding:9px 14px;border:1px solid #4e434c}th{color:#ffc4aa;background:#2c212e}table{border-collapse:collapse;width:100%;font-size:15px}pre{padding:14px;background:#251f2c;border-radius:8px;white-space:pre-wrap}code{color:#ffde9e}li{margin:6px 0}ol,ul{padding-left:1.5em}p{margin:12px 0}a:hover{color:white}.brand{width:150px;border:0;margin-bottom:20px}details{padding:10px 0}textarea{background:#241e2b;font:inherit;color:white;width:100%;height:180px;border:1px solid #514150;padding:12px}button{cursor:pointer;background:#ff8e79;color:#19121a;border:none;font:inherit;font-weight:700;padding:8px 15px;border-radius:6px;margin-top:7px} @media(max-width:500px){body{font-size:15px}td,th{padding:7px;font-size:13px}} @media print{body,code,h2,strong,th,a,summary{background:white;color:black}table,p,img{break-inside:avoid}h2{break-after:avoid}}
+</style><main><img class="brand" src="rig/StudioLogoJA.png" alt="妖怪こいこい"><h1 id="妖怪こいこいアカネの配信スタジオ">妖怪こいこい｜アカネの配信スタジオ</h1>
+<p>花札ゲーム『妖怪こいこい』のアカネが、あなたの表情に合わせて動くVTuberアバターになりました。<br>
+カメラの前で笑うとアカネもにっこり。首をかしげると、狐のお面に結んだ房が少し遅れて揺れます。</p>
+<p><img alt="配信スタジオの無音デモ。アカネが振り向き、笑顔を見せてウインクします。" src="docs/studio-ja.gif" /></p>
+<p><strong><a href="https://store.steampowered.com/app/5672740/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=akane_vtuber">アカネが登場する『妖怪こいこい』をSteamで見る</a></strong></p>
+<p>役がそろったら、今の一撃で決める？　それとも「こいこい！」でもう一勝負？<br>
+ゲームを遊んだことがなくても、アカネを動かせます。</p>
+<p><a href="#起動方法">起動方法</a> · <a href="#カメラと表情">カメラと表情</a> · <a href="#obsに重ねる">OBSに重ねる</a> · <a href="#aiに設定を頼む">AIに設定を頼む</a> · <a href="#困ったとき">困ったとき</a></p>
+<h2 id="起動方法">起動方法</h2>
+<p>用意するものは <a href="https://nodejs.org/ja/">Node.js</a> 20 以上と WebGL 2 が使える Google Chrome です。配信には <a href="https://obsproject.com/ja">OBS Studio</a> を使います。動作確認環境は macOS と Chrome です。</p>
+<ol>
+<li>GitHub から入手する場合は <strong>Code → Download ZIP</strong> を選び、フォルダごと展開します。</li>
+<li>Mac では <strong>Akane Studio.command</strong> をダブルクリックします。ターミナルは開いたままにします。</li>
+<li><a href="http://127.0.0.1:18544/?lang=ja">日本語で配信スタジオを開く</a>。すでに開いている場合は、右上の <strong>日本語</strong> を押します。操作画面は一つにしてください。</li>
+<li><strong>無音デモ</strong> で動きを確認します。カメラとマイクは不要です。デモが自動再生されている場合は <strong>デモを停止</strong> で止められます。</li>
+</ol>
+<p>ターミナルから起動する場合は、展開したフォルダで次のコマンドを実行し、手順3のリンクを開きます。npm での追加インストールは不要です。</p>
+<pre><code class="language-sh">node studio/server.cjs
+</code></pre>
+<p>初回起動時に顔認識モデルがない場合は、Google の配布元から約3.8 MB のファイルを取得して SHA-256 を照合します。ダウンロードを行わず起動するには <code>node studio/server.cjs --offline</code> を使います。モデルが未取得でもマイクと無音デモは使えます。</p>
+<details>
+<summary>日本語の操作画面を見る</summary>
+<p><img alt="アカネのプレビューと日本語の操作パネル" src="docs/studio-ja.png" /></p>
+<p>右上の「使い方」から、操作中にガイドを開けます。言語ボタンで選んだ表示言語と「左右の回転」は同じブラウザに保存されます。</p>
+<p><img alt="操作画面から開いた使い方" src="docs/guide-ja.png" /></p>
+</details>
+<h2 id="カメラと表情">カメラと表情</h2>
+<ol>
+<li><strong>カメラをオン</strong> を押し、Chrome でカメラの使用を許可します。</li>
+<li><strong>トラッキング中</strong> と表示されたら、口を軽く閉じてカメラの正面を向き、<strong>正面を設定</strong> を押します。椅子の位置が変わったときも、ここで合わせ直せます。</li>
+<li>一度まばたきし、ゆっくり左右を向いてから「あ・う・え」と言ってみてください。目と口が追従し、肩の向きが保たれれば準備完了です。</li>
+</ol>
+<p><img src="docs/camera-ja.png" width="470" alt="顔トラッキング中の設定。口の開きは100%、左右の回転は±15°。"></p>
+<table>
+<thead>
+<tr>
+<th>調整項目</th>
+<th>目安</th>
+<th>使い方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>口の開き</td>
+<td>100%</td>
+<td>口が小さくしか開かないときは上げ、大きく開きすぎるときは下げます。調整範囲は55〜180%です。</td>
+</tr>
+<tr>
+<td>左右の回転</td>
+<td>±15°</td>
+<td>片側の上限を0〜20°で設定します。0°にすると、上下の動きやまばたきを残して左右の回転だけが止まります。</td>
+</tr>
+<tr>
+<td>感度</td>
+<td>50</td>
+<td>マイクだけで動かすとき、普段の声でメーターが黄色い線を越えるように調整します。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>カメラを使わず声で動かす</strong> ときは、カメラをオフにし、<strong>マイクをオン</strong> を押します。両方をオンにすると口の形はカメラに従います。無音デモを始めると両方がオフになります。</p>
+<table>
+<thead>
+<tr>
+<th>数字キー</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表情</td>
+<td>ウインク</td>
+<td>満面の笑み</td>
+<td>びっくり</td>
+<td>真剣な顔</td>
+</tr>
+</tbody>
+</table>
+<p>数字キーは操作画面にフォーカスがあるときに使えます。ゲーム操作中は、カメラの表情をそのまま使えます。</p>
+<h2 id="obsに重ねる">OBSに重ねる</h2>
+<p><img alt="操作画面右下のURLをコピーするボタン" src="docs/obs-url-ja.png" /></p>
+<ol>
+<li>操作画面の <strong>OBS用の透過背景 → URLをコピー</strong> を押します。</li>
+<li>OBS のテスト用シーンで <strong>ソース → ＋ → ブラウザ</strong> を選びます。次の値を入力します。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>設定値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:18544/overlay</code></td>
+</tr>
+<tr>
+<td>幅</td>
+<td>1454</td>
+</tr>
+<tr>
+<td>高さ</td>
+<td>1334</td>
+</tr>
+<tr>
+<td>背景</td>
+<td>透過。クロマキーは不要です。</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>ブラウザソースをゲームのウィンドウキャプチャより上に置きます。縦横比を保ったまま右下へ移動します。1920 × 1080 の画面では幅約490・高さ約450、右端から15ピクセル、下端に揃えると見やすくなります。</li>
+<li>配信スタジオに <strong>接続済み</strong> と出たら、数字キーの <strong>2</strong> を押し、OBS 側でも笑顔になることを確認します。「接続済み」はオーバーレイを開いている画面があることを示します。配信の開始を示す表示ではありません。</li>
+<li>声を配信に乗せる場合は、OBS の音声ミキサーでマイクの入力を確認します。配信スタジオから OBS に渡るのは動きのデータだけです。すでにマイクが有効なら、同じ入力を二重に追加しないでください。</li>
+</ol>
+<p><strong>グリーンバック</strong> を使う場合は、上部のボタンを押し、OBS のウィンドウキャプチャに緑のクロマキーを適用します。Esc キーまたはプレビューのクリックで操作画面に戻れます。</p>
+<h2 id="aiに設定を頼む">AIに設定を頼む</h2>
+<p>Claude Code や Codex など、パソコン上のフォルダを開けるエージェントでこのフォルダを開き、<a href="SETUP.ja.txt">セットアップ用プロンプト</a> の全文を貼り付けます。起動後は <strong>使い方 → Claude・Codexに設定を依頼する → プロンプトをコピー</strong> から同じ文章を取得できます。</p>
+<textarea id="text" aria-label="日本語のセットアップ用プロンプト" readonly>このフォルダの「アカネの配信スタジオ」を、私のパソコンで日本語で起動し、OBS Studio のプレビュー右下にアカネが動いて表示されるところまで設定・検証してください。手順の説明だけで終わらず、操作できる範囲は実行してください。
+
+1. README.md と起動用スクリプトを読み、studio/server.cjs と rig/manifest.json のあるフォルダで作業します。OS、Node.js（20以上）、Chrome、OBS Studio の有無を確認し、既存の環境を活用してください。不足分は公式配布元を使い、管理者認証・利用規約への同意・権限の許可が必要なときは私に操作を依頼してください。
+2. http://127.0.0.1:18544/hello の応答が Akane-Harukaze なら起動中のサーバーを使います。空きポートなら node studio/server.cjs で起動し、ターミナルを開いたままにします。別のアプリが使用中なら勝手に終了しないでください。カメラ用モデルがなければ同梱の手順に従ってください。
+3. Chrome で http://127.0.0.1:18544/?lang=ja を開き、操作画面は一つだけにします。すでにカメラ使用中なら再読み込みせず「日本語」を選びます。初回は「無音デモ」で表情、髪の動き、数字キー1〜4を確認します。口の開きは100%、左右の回転は±15°を目安に、既存の調整値を優先してください。
+4. OBS の既存シーンを上書きせず、テスト用シーンに「ブラウザ」ソースを作ります。URL は http://127.0.0.1:18544/overlay、幅1454、高さ1334、背景は透明です。縦横比を保ち、1920×1080なら表示幅約490、高さ約450、右端から15px、下端に揃えてください。画面サイズが違う場合も同じ比率で配置します。背景は指定したゲームのウィンドウか無地を使い、デスクトップ全体やカメラ映像を映さないでください。
+5. 「接続済み」と OBS 側の動き・透過・見切れを確認してください。本人のカメラやマイクを使う前に確認を取り、許可された場合は「カメラをオン」→ 正面を向いて口を軽く閉じる →「正面を設定」の順で案内してください。マイクだけのテストはカメラをオフにして行います。声を配信に乗せる場合は OBS の音声入力を別途確認し、二重取りを防いでください。
+6. 配信、録画、外部へのアップロードは開始しないでください。最後に、実際に確認できたこと、未確認の項目、次回の起動方法、終了方法を日本語で短く報告してください。UI を操作できない場合は、残りの手順をボタン名と設定値つきで教えてください。
+</textarea><button id="copy">プロンプトをコピー</button>
+<p>依頼範囲は環境の確認から OBS のプレビューまでです。配信や録画は始めません。実際に操作できる範囲はエージェントの権限によって変わります。カメラなどの使用許可は本人が確認します。</p>
+<h2 id="困ったとき">困ったとき</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>確認すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作画面が開かない</td>
+<td>ターミナルで <code>node -v</code> を確認し、起動コマンドを実行します。ポート18544を別のアプリが使っている場合は、そのまま終了させずに確認してください。</td>
+</tr>
+<tr>
+<td>カメラが起動しない</td>
+<td>OS と Chrome のカメラ使用許可、ほかのアプリによる占有を確認します。モデルの取得に失敗した場合は通信環境を確認し、<code>node studio/camera-files.cjs</code> を実行してカメラを入れ直します。</td>
+</tr>
+<tr>
+<td>正面を設定できない</td>
+<td>顔全体を明るく照らし、顔が一つだけ映る位置で「トラッキング中」を待ちます。</td>
+</tr>
+<tr>
+<td>口が動かない</td>
+<td>カメラ使用時は「正面を設定」と「口の開き」を確認します。マイクだけで動かすときはカメラをオフにし、OS と Chrome のマイク使用許可も確認します。</td>
+</tr>
+<tr>
+<td>OBS に操作パネルが映る</td>
+<td>URL の末尾が <code>/overlay</code> か確認します。</td>
+</tr>
+<tr>
+<td>OBS で動かない</td>
+<td>操作画面を一つだけ、見える位置に置きます。最小化やタブの切り替えで描画が止まる場合があります。更新後は Chrome と OBS のブラウザソースを両方再読み込みしてください。</td>
+</tr>
+<tr>
+<td>アカネが表示されない</td>
+<td>Chrome のグラフィックアクセラレーション、WebGL 2、<code>rig</code> フォルダの展開状態を確認します。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="終了とプライバシー">終了とプライバシー</h2>
+<p>操作画面でカメラとマイクをオフにし、ブラウザを閉じます。起動したターミナルで <strong>Control + C</strong> を押して終了します。OBS で設定したマイクや画面キャプチャは OBS 側で管理してください。</p>
+<p>顔と声は端末内で処理します。ローカルサーバーは <code>127.0.0.1</code> で待ち受け、表情・姿勢など15個の数値をオーバーレイへ渡します。配信スタジオはカメラ映像やマイク音声を保存・送信しません。</p>
+<h2 id="仕組み">仕組み</h2>
+<p><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js">MediaPipe Face Landmarker</a> の検出結果から、まぶたの開き、唇の間隔、顔の向きなどを読み取ります。アカネ専用の WebGL 2 描画処理で、94個のパーツを動かします。顔の凹凸と髪飾りの奥行きを別々に計算し、振り向いても肩の向きが変わらないようにしています。</p>
+<p>正面付近の上半身を想定したモデルです。真横や背面には対応していません。別のイラストに差し替える場合は、パーツの分割、基準点、顔の形状の調整が必要です。Live2D Cubism や VTube Studio 用のモデルファイルは含みません。</p>
+<h2 id="配布ファイルと動作確認">配布ファイルと動作確認</h2>
+<p>アカネの配信用パーツ、ブラウザ用の実行コード、操作ガイド、確認用のデモを収録しています。ゲーム本体、制作用PSD、個人のOBS設定、カメラ映像は含みません。イラスト素材の制作には OpenAI ImageGen を使用しています。</p>
+<p><a href="https://github.com/google-ai-edge/mediapipe">MediaPipe Tasks Vision</a> 0.10.32 のブラウザ用ライブラリと WebAssembly は <a href="studio/vendor/LICENSE.txt">同梱のライセンス</a> に従います。Face Landmarker のモデルは<a href="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task">配布元</a>から初回起動時に取得します。</p>
+<p>次の検査はカメラを使わずに実行できます。</p>
+<pre><code class="language-sh">node tests/studio-check.cjs
+node tests/camera-check.cjs
+</code></pre></main><script>
+const btn=document.querySelector('#copy'),text=document.querySelector('#text');
+btn.onclick=async()=>{text.select();try{await navigator.clipboard.writeText(text.value);btn.textContent='コピーしました'}catch{btn.textContent='選択した文章をコピーしてください'}};
+</script></html>

@@ -1,0 +1,5 @@
+*.png binary
+*.gif binary
+*.wasm binary
+*.command text eol=lf
+studio/vendor/** -text -diff linguist-vendored
