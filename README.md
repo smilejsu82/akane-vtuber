@@ -3,6 +3,14 @@
 花札ゲーム『妖怪こいこい』のアカネが、あなたの表情に合わせて動くVTuberアバターになりました。<br>
 カメラの前で笑うとアカネもにっこり。首をかしげると、狐のお面に結んだ房が少し遅れて揺れます。
 
+**[完全無料でダウンロード · 무료 다운로드（ZIP）](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Studio-v1.0.0.zip)**　[リリース情報](https://github.com/smilejsu82/akane-vtuber/releases/tag/v1.0.0)
+
+アカネのアバターと配信スタジオはどちらも完全無料です。ゲームの購入やアカウント登録は不要です。ご自身の配信や動画でお使いいただけます。
+
+아카네 아바타와 방송실을 모두 무료로 배포합니다. 게임 구매나 회원 가입 없이 본인 방송과 영상에서 사용할 수 있어요.
+
+macOS と Chrome で動作確認済みです。起動には Node.js 20 以上が必要です。　[실행 후 한국어로 열기](http://127.0.0.1:18544/?lang=ko)
+
 ![配信スタジオの無音デモ。アカネが振り向き、笑顔を見せてウインクします。](docs/studio-ja.gif)
 
 **[アカネが登場する『妖怪こいこい』をSteamで見る](https://store.steampowered.com/app/5672740/?utm_source=github&utm_medium=readme&utm_campaign=akane_vtuber)**
