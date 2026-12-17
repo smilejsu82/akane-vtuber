@@ -22,6 +22,17 @@ macOS と Chrome で動作確認済みです。起動には Node.js 20 以上が
 役がそろったら、今の一撃で決める？　それとも「こいこい！」でもう一勝負？<br>
 ゲームを遊んだことがなくても、アカネを動かせます。
 
+### 制作用ファイル · 제작용 자료
+
+- [編集用 PSD と制作ツール · 편집용 PSD와 제작 도구](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Creator-v1.0.0.zip) — 原画、レイヤー付き PSD 2 点、Cubism 用の表情・物理演算・モーションのテンプレート、組み立て用コードとデモを収録しています。Cubism でのリギングと書き出しは別途必要です。
+- [3D 実験版 · 3D 실험판](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-3D-Experimental-v1.0.0.zip) — ブラウザで動く試作版と静止モデルの GLB です。操作画面は韓国語です。
+
+### 参加方法 · 프로젝트 참여
+
+どなたでもコードを修正して [PR を送れます](https://github.com/smilejsu82/akane-vtuber/blob/main/CONTRIBUTING.md)。表情の調整や翻訳の改善も歓迎します。
+
+누구나 코드를 수정하고 [PR을 보낼 수 있습니다](https://github.com/smilejsu82/akane-vtuber/blob/main/CONTRIBUTING.md). 표정 개선이나 번역 제안도 환영합니다.
+
 [起動方法](#起動方法) · [カメラと表情](#カメラと表情) · [OBSに重ねる](#obsに重ねる) · [AIに設定を頼む](#aiに設定を頼む) · [困ったとき](#困ったとき)
 
 ## 起動方法
