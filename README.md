@@ -3,41 +3,38 @@
 花札ゲーム『妖怪こいこい』のアカネが、あなたの表情に合わせて動くVTuberアバターになりました。<br>
 カメラの前で笑うとアカネもにっこり。首をかしげると、狐のお面に結んだ房が少し遅れて揺れます。
 
-**[配信スタジオ一式 · 방송실 전체 무료 다운로드（ZIP）](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Studio-v1.0.0.zip)**
+**[アカネの配信スタジオを無料でダウンロード（ZIP・約25 MB）](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Studio-v1.0.0.zip)**
 
-**[アカネの素材のみ · 아카네 리소스만 받기（PNG 94枚 + JSON）](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Resources-v1.0.0.zip)**
+アバターも配信スタジオも**完全無料**です。ゲームの購入やアカウント登録は必要ありません。ご自身の配信や動画でお使いいただけます。
 
-OBS で使う方は配信スタジオ一式をダウンロードしてください。素材のみの ZIP には、透過 PNG 94 枚とアカネ専用の配置データ（`rig/manifest.json`）が入っています。Live2D Cubism 形式のモデルは含みません。
+![配信スタジオでアカネが振り向き、笑顔を見せてウインクする様子。音声はありません。](docs/studio-ja.gif)
 
-アカネのアバターと配信スタジオはどちらも完全無料です。ゲームの購入やアカウント登録は不要です。ご自身の配信や動画でお使いいただけます。
+**[アカネが登場する花札ゲーム『妖怪こいこい』をSteamで見る](https://store.steampowered.com/app/5672740/?utm_source=github&utm_medium=readme&utm_campaign=akane_vtuber)**
 
-아카네 아바타와 방송실을 모두 무료로 배포합니다. 게임 구매나 회원 가입 없이 본인 방송과 영상에서 사용할 수 있어요.
+[起動方法](#起動方法) · [カメラと表情](#カメラと表情) · [OBSに重ねる](#obsに重ねる) · [AIに設定を頼む](#aiに設定を頼む) · [困ったとき](#困ったとき) · [開発に参加する](CONTRIBUTING.md)
 
-macOS と Chrome で動作確認済みです。起動には Node.js 20 以上が必要です。　[실행 후 한국어로 열기](http://127.0.0.1:18544/?lang=ko)
+## ダウンロード
 
-![配信スタジオの無音デモ。アカネが振り向き、笑顔を見せてウインクします。](docs/studio-ja.gif)
+配信を始める方は、**配信スタジオ一式**だけで準備が整います。イラストを編集したい方や、アカネの動きの仕組みを知りたい方に向けて、制作に使った素材とツールも公開しています。
 
-**[アカネが登場する『妖怪こいこい』をSteamで見る](https://store.steampowered.com/app/5672740/?utm_source=github&utm_medium=readme&utm_campaign=akane_vtuber)**
+| ファイル | 内容 |
+| --- | --- |
+| [配信スタジオ一式](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Studio-v1.0.0.zip) | アバター、顔のトラッキング、マイクに合わせた口の動き、OBS 用の透過表示、操作ガイド |
+| [アカネの画像素材](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Resources-v1.0.0.zip) | 背景が透明な PNG 画像 94 枚と、各パーツの位置や重なり順を記録した JSON ファイル。配信スタジオ一式にも含まれます |
+| [原画・編集用 PSD・制作ツール](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Creator-v1.0.0.zip) | 原画、レイヤー分けした PSD 2 点、パーツの組み立て用コード、Cubism 用の表情・物理演算・モーションの設定例 |
+| [3D 試作版](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-3D-Experimental-v1.0.0.zip) | ブラウザで動く 3D アバターと、静止状態のモデルを書き出した GLB ファイル |
 
-役がそろったら、今の一撃で決める？　それとも「こいこい！」でもう一勝負？<br>
-ゲームを遊んだことがなくても、アカネを動かせます。
+配信スタジオは独自の描画方式で動きます。Live2D Cubism や VTube Studio にそのまま読み込める完成モデルは含まれていません。Cubism で使う場合は、制作用 PSD を読み込み、リギングとモデルの書き出しを行ってください。
 
-### 制作用ファイル · 제작용 자료
+## 開発に参加する
 
-- [編集用 PSD と制作ツール · 편집용 PSD와 제작 도구](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Creator-v1.0.0.zip) — 原画、レイヤー付き PSD 2 点、Cubism 用の表情・物理演算・モーションのテンプレート、組み立て用コードとデモを収録しています。Cubism でのリギングと書き出しは別途必要です。
-- [3D 実験版 · 3D 실험판](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-3D-Experimental-v1.0.0.zip) — ブラウザで動く試作版と静止モデルの GLB です。操作画面は韓国語です。
+どなたでもこのリポジトリをフォークし、コードを修正してプルリクエスト（PR）を送れます。髪の揺れ方や口の動きの調整、OBS との連携の改善、説明書の修正など、小さな変更も歓迎します。
 
-### 参加方法 · 프로젝트 참여
-
-どなたでもコードを修正して [PR を送れます](https://github.com/smilejsu82/akane-vtuber/blob/main/CONTRIBUTING.md)。表情の調整や翻訳の改善も歓迎します。
-
-누구나 코드를 수정하고 [PR을 보낼 수 있습니다](https://github.com/smilejsu82/akane-vtuber/blob/main/CONTRIBUTING.md). 표정 개선이나 번역 제안도 환영합니다.
-
-[起動方法](#起動方法) · [カメラと表情](#カメラと表情) · [OBSに重ねる](#obsに重ねる) · [AIに設定を頼む](#aiに設定を頼む) · [困ったとき](#困ったとき)
+[変更の送り方と動作確認の手順を見る](CONTRIBUTING.md)
 
 ## 起動方法
 
-用意するものは [Node.js](https://nodejs.org/ja/) 20 以上と WebGL 2 が使える Google Chrome です。配信には [OBS Studio](https://obsproject.com/ja) を使います。動作確認環境は macOS と Chrome です。
+必要なものは [Node.js](https://nodejs.org/ja/) 20 以上と WebGL 2 が使える Google Chrome です。配信には [OBS Studio](https://obsproject.com/ja) を使います。動作確認環境は macOS と Chrome です。
 
 1. 配信スタジオ本体の ZIP をフォルダごと展開します。中に `studio` と `rig` があることを確認します。
 2. Mac では **Akane Studio.command** をダブルクリックします。ターミナルは開いたままにします。
@@ -73,7 +70,7 @@ node studio/server.cjs
 | 調整項目 | 目安 | 使い方 |
 | --- | --- | --- |
 | 口の開き | 100% | 口が小さくしか開かないときは上げ、大きく開きすぎるときは下げます。調整範囲は55〜180%です。 |
-| 左右の回転 | ±15° | 片側の上限を0〜20°で設定します。0°にすると、上下の動きやまばたきを残して左右の回転だけが止まります。 |
+| 左右の回転 | ±15° | 左右それぞれの最大回転角度を0〜20°の範囲で設定します。0°にすると、上下の動きやまばたきを残して左右の回転だけが止まります。 |
 | 感度 | 50 | マイクだけで動かすとき、普段の声でメーターが黄色い線を越えるように調整します。 |
 
 **カメラを使わず声で動かす** ときは、カメラをオフにし、**マイクをオン** を押します。両方をオンにすると口の形はカメラに従います。無音デモを始めると両方がオフになります。
@@ -102,7 +99,7 @@ node studio/server.cjs
 | 高さ | 1334 |
 | 背景 | 透過。クロマキーは不要です。 |
 
-3. ブラウザソースをゲームのウィンドウキャプチャより上に置きます。縦横比を保ったまま右下へ移動します。1920 × 1080 の画面では幅約490・高さ約450、右端から15ピクセル、下端に揃えると見やすくなります。
+3. ブラウザソースをゲームのウィンドウキャプチャより上に置きます。縦横比を保ったまま右下へ移動します。1920 × 1080 の画面では幅約490ピクセル、高さ約450ピクセルが目安です。画面の右端から15ピクセルほど空け、下端に揃えます。
 4. 配信スタジオに **接続済み** と出たら、数字キーの **2** を押し、OBS 側でも笑顔になることを確認します。「接続済み」はオーバーレイを開いている画面があることを示します。配信の開始を示す表示ではありません。
 5. 声を配信に乗せる場合は、OBS の音声ミキサーでマイクの入力を確認します。配信スタジオから OBS に渡るのは動きのデータだけです。すでにマイクが有効なら、同じ入力を二重に追加しないでください。
 
@@ -110,7 +107,7 @@ node studio/server.cjs
 
 ## AIに設定を頼む
 
-Claude Code や Codex など、パソコン上のフォルダを開けるエージェントでこのフォルダを開き、[セットアップ用プロンプト](SETUP.ja.txt) の全文を貼り付けます。起動後は **使い方 → Claude・Codexに設定を依頼する → プロンプトをコピー** から同じ文章を取得できます。
+Claude Code や Codex など、パソコン上のファイルを操作できるエージェントで配信スタジオのフォルダを開き、[セットアップ用プロンプト](SETUP.ja.txt) の全文を貼り付けます。起動後は **使い方 → Claude・Codexに設定を依頼する → プロンプトをコピー** から同じ文章を取得できます。
 
 ![日本語のセットアップ依頼をコピーする手順](docs/agent-ja.png)
 
@@ -120,8 +117,8 @@ Claude Code や Codex など、パソコン上のフォルダを開けるエー�
 
 | 症状 | 確認すること |
 | --- | --- |
-| 操作画面が開かない | ターミナルで `node -v` を確認し、起動コマンドを実行します。ポート18544を別のアプリが使っている場合は、そのまま終了させずに確認してください。 |
-| カメラが起動しない | OS と Chrome のカメラ使用許可、ほかのアプリによる占有を確認します。モデルの取得に失敗した場合は通信環境を確認し、`node studio/camera-files.cjs` を実行してカメラを入れ直します。 |
+| 操作画面が開かない | ターミナルで `node -v` を確認し、起動コマンドを実行します。ポート18544を別のアプリが使っている場合は、そのアプリの用途を確認してください。 |
+| カメラが起動しない | OS と Chrome のカメラ使用許可、ほかのアプリによる占有を確認します。モデルの取得に失敗した場合は通信環境を確認し、`node studio/camera-files.cjs` を実行してカメラを一度オフにしてから再度オンにします。 |
 | 正面を設定できない | 顔全体を明るく照らし、顔が一つだけ映る位置で「トラッキング中」を待ちます。 |
 | 口が動かない | カメラ使用時は「正面を設定」と「口の開き」を確認します。マイクだけで動かすときはカメラをオフにし、OS と Chrome のマイク使用許可も確認します。 |
 | OBS に操作パネルが映る | URL の末尾が `/overlay` か確認します。 |
@@ -138,11 +135,11 @@ Claude Code や Codex など、パソコン上のフォルダを開けるエー�
 
 [MediaPipe Face Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js) の検出結果から、まぶたの開き、唇の間隔、顔の向きなどを読み取ります。アカネ専用の WebGL 2 描画処理で、94個のパーツを動かします。顔の凹凸と髪飾りの奥行きを別々に計算し、振り向いても肩の向きが変わらないようにしています。
 
-正面付近の上半身を想定したモデルです。真横や背面には対応していません。別のイラストに差し替える場合は、パーツの分割、基準点、顔の形状の調整が必要です。Live2D Cubism や VTube Studio 用のモデルファイルは含みません。
+正面から上半身を映す配信向けのモデルです。真横や背面の表示には対応していません。別のイラストに差し替える場合は、パーツの分割、基準点、顔の形状の調整が必要です。Live2D Cubism や VTube Studio 用のモデルファイルは含みません。
 
 ## 配布ファイルと動作確認
 
-アカネの配信用パーツ、ブラウザ用の実行コード、操作ガイド、確認用のデモを収録しています。ゲーム本体、制作用PSD、個人のOBS設定、カメラ映像は含みません。イラスト素材の制作には OpenAI ImageGen を使用しています。
+配信スタジオ一式には、アカネの画像素材、ブラウザ用の実行コード、操作ガイド、無音デモが入っています。編集用の PSD は制作ツールの ZIP に収録しています。ゲーム本体、個人の OBS 設定、カメラ映像は含まれていません。イラスト素材の制作には OpenAI ImageGen を使用しています。
 
 [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) 0.10.32 のブラウザ用ライブラリと WebAssembly は [同梱のライセンス](studio/vendor/LICENSE.txt) に従います。Face Landmarker のモデルは[配布元](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task)から初回起動時に取得します。
 

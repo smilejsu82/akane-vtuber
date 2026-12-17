@@ -6,14 +6,13 @@
 <p>花札ゲーム『妖怪こいこい』のアカネが、あなたの表情に合わせて動くVTuberアバターになりました。<br>
 カメラの前で笑うとアカネもにっこり。首をかしげると、狐のお面に結んだ房が少し遅れて揺れます。</p>
 <p><strong>アカネのアバターと配信スタジオはどちらも完全無料です。ゲームの購入やアカウント登録は不要です。ご自身の配信や動画でお使いいただけます。</strong></p>
-<p lang="ko">아카네 아바타와 방송실을 모두 무료로 배포합니다. 게임 구매나 회원 가입 없이 본인 방송과 영상에서 사용할 수 있어요.</p>
 <p><img alt="配信スタジオの無音デモ。アカネが振り向き、笑顔を見せてウインクします。" src="docs/studio-ja.gif" /></p>
 <p><strong><a href="https://store.steampowered.com/app/5672740/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=akane_vtuber">アカネが登場する『妖怪こいこい』をSteamで見る</a></strong></p>
 <p>役がそろったら、今の一撃で決める？　それとも「こいこい！」でもう一勝負？<br>
 ゲームを遊んだことがなくても、アカネを動かせます。</p>
 <p><a href="#起動方法">起動方法</a> · <a href="#カメラと表情">カメラと表情</a> · <a href="#obsに重ねる">OBSに重ねる</a> · <a href="#aiに設定を頼む">AIに設定を頼む</a> · <a href="#困ったとき">困ったとき</a></p>
 <h2 id="起動方法">起動方法</h2>
-<p>用意するものは <a href="https://nodejs.org/ja/">Node.js</a> 20 以上と WebGL 2 が使える Google Chrome です。配信には <a href="https://obsproject.com/ja">OBS Studio</a> を使います。動作確認環境は macOS と Chrome です。</p>
+<p>必要なものは <a href="https://nodejs.org/ja/">Node.js</a> 20 以上と WebGL 2 が使える Google Chrome です。配信には <a href="https://obsproject.com/ja">OBS Studio</a> を使います。動作確認環境は macOS と Chrome です。</p>
 <ol>
 <li>配信スタジオ本体の ZIP をフォルダごと展開します。中に <code>studio</code> と <code>rig</code> があることを確認します。</li>
 <li>Mac では <strong>Akane Studio.command</strong> をダブルクリックします。ターミナルは開いたままにします。</li>
@@ -54,7 +53,7 @@
 <tr>
 <td>左右の回転</td>
 <td>±15°</td>
-<td>片側の上限を0〜20°で設定します。0°にすると、上下の動きやまばたきを残して左右の回転だけが止まります。</td>
+<td>左右それぞれの最大回転角度を0〜20°の範囲で設定します。0°にすると、上下の動きやまばたきを残して左右の回転だけが止まります。</td>
 </tr>
 <tr>
 <td>感度</td>
@@ -120,13 +119,13 @@
 </tbody>
 </table>
 <ol>
-<li>ブラウザソースをゲームのウィンドウキャプチャより上に置きます。縦横比を保ったまま右下へ移動します。1920 × 1080 の画面では幅約490・高さ約450、右端から15ピクセル、下端に揃えると見やすくなります。</li>
+<li>ブラウザソースをゲームのウィンドウキャプチャより上に置きます。縦横比を保ったまま右下へ移動します。1920 × 1080 の画面では幅約490ピクセル、高さ約450ピクセルが目安です。画面の右端から15ピクセルほど空け、下端に揃えます。</li>
 <li>配信スタジオに <strong>接続済み</strong> と出たら、数字キーの <strong>2</strong> を押し、OBS 側でも笑顔になることを確認します。「接続済み」はオーバーレイを開いている画面があることを示します。配信の開始を示す表示ではありません。</li>
 <li>声を配信に乗せる場合は、OBS の音声ミキサーでマイクの入力を確認します。配信スタジオから OBS に渡るのは動きのデータだけです。すでにマイクが有効なら、同じ入力を二重に追加しないでください。</li>
 </ol>
 <p><strong>グリーンバック</strong> を使う場合は、上部のボタンを押し、OBS のウィンドウキャプチャに緑のクロマキーを適用します。Esc キーまたはプレビューのクリックで操作画面に戻れます。</p>
 <h2 id="aiに設定を頼む">AIに設定を頼む</h2>
-<p>Claude Code や Codex など、パソコン上のフォルダを開けるエージェントでこのフォルダを開き、<a href="SETUP.ja.txt">セットアップ用プロンプト</a> の全文を貼り付けます。起動後は <strong>使い方 → Claude・Codexに設定を依頼する → プロンプトをコピー</strong> から同じ文章を取得できます。</p>
+<p>Claude Code や Codex など、パソコン上のファイルを操作できるエージェントで配信スタジオのフォルダを開き、<a href="SETUP.ja.txt">セットアップ用プロンプト</a> の全文を貼り付けます。起動後は <strong>使い方 → Claude・Codexに設定を依頼する → プロンプトをコピー</strong> から同じ文章を取得できます。</p>
 <textarea id="text" aria-label="日本語のセットアップ用プロンプト" readonly>このフォルダの「アカネの配信スタジオ」を、私のパソコンで日本語で起動し、OBS Studio のプレビュー右下にアカネが動いて表示されるところまで設定・検証してください。手順の説明だけで終わらず、操作できる範囲は実行してください。
 
 1. README.md と起動用スクリプトを読み、studio/server.cjs と rig/manifest.json のあるフォルダで作業します。OS、Node.js（20以上）、Chrome、OBS Studio の有無を確認し、既存の環境を活用してください。不足分は公式配布元を使い、管理者認証・利用規約への同意・権限の許可が必要なときは私に操作を依頼してください。
@@ -148,11 +147,11 @@
 <tbody>
 <tr>
 <td>操作画面が開かない</td>
-<td>ターミナルで <code>node -v</code> を確認し、起動コマンドを実行します。ポート18544を別のアプリが使っている場合は、そのまま終了させずに確認してください。</td>
+<td>ターミナルで <code>node -v</code> を確認し、起動コマンドを実行します。ポート18544を別のアプリが使っている場合は、そのアプリの用途を確認してください。</td>
 </tr>
 <tr>
 <td>カメラが起動しない</td>
-<td>OS と Chrome のカメラ使用許可、ほかのアプリによる占有を確認します。モデルの取得に失敗した場合は通信環境を確認し、<code>node studio/camera-files.cjs</code> を実行してカメラを入れ直します。</td>
+<td>OS と Chrome のカメラ使用許可、ほかのアプリによる占有を確認します。モデルの取得に失敗した場合は通信環境を確認し、<code>node studio/camera-files.cjs</code> を実行してカメラを一度オフにしてから再度オンにします。</td>
 </tr>
 <tr>
 <td>正面を設定できない</td>
@@ -181,9 +180,9 @@
 <p>顔と声は端末内で処理します。ローカルサーバーは <code>127.0.0.1</code> で待ち受け、表情・姿勢など15個の数値をオーバーレイへ渡します。配信スタジオはカメラ映像やマイク音声を保存・送信しません。</p>
 <h2 id="仕組み">仕組み</h2>
 <p><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js">MediaPipe Face Landmarker</a> の検出結果から、まぶたの開き、唇の間隔、顔の向きなどを読み取ります。アカネ専用の WebGL 2 描画処理で、94個のパーツを動かします。顔の凹凸と髪飾りの奥行きを別々に計算し、振り向いても肩の向きが変わらないようにしています。</p>
-<p>正面付近の上半身を想定したモデルです。真横や背面には対応していません。別のイラストに差し替える場合は、パーツの分割、基準点、顔の形状の調整が必要です。Live2D Cubism や VTube Studio 用のモデルファイルは含みません。</p>
+<p>正面から上半身を映す配信向けのモデルです。真横や背面の表示には対応していません。別のイラストに差し替える場合は、パーツの分割、基準点、顔の形状の調整が必要です。Live2D Cubism や VTube Studio 用のモデルファイルは含みません。</p>
 <h2 id="配布ファイルと動作確認">配布ファイルと動作確認</h2>
-<p>アカネの配信用パーツ、ブラウザ用の実行コード、操作ガイド、確認用のデモを収録しています。ゲーム本体、制作用PSD、個人のOBS設定、カメラ映像は含みません。イラスト素材の制作には OpenAI ImageGen を使用しています。</p>
+<p>配信スタジオ一式には、アカネの画像素材、ブラウザ用の実行コード、操作ガイド、無音デモが入っています。編集用の PSD は制作ツールの ZIP に収録しています。ゲーム本体、個人の OBS 設定、カメラ映像は含まれていません。イラスト素材の制作には OpenAI ImageGen を使用しています。</p>
 <p><a href="https://github.com/google-ai-edge/mediapipe">MediaPipe Tasks Vision</a> 0.10.32 のブラウザ用ライブラリと WebAssembly は <a href="studio/vendor/LICENSE.txt">同梱のライセンス</a> に従います。Face Landmarker のモデルは<a href="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task">配布元</a>から初回起動時に取得します。</p>
 <p>次の検査はカメラを使わずに実行できます。</p>
 <pre><code class="language-sh">node tests/studio-check.cjs
