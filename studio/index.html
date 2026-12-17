@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/logo.png"><title>아카네 방송실 · 하루카제</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/rig/StudioLogoJA.png"><title>アカネの配信スタジオ · 春風</title>
 <meta name="color-scheme" content="dark">
 
 <style>
@@ -109,54 +109,54 @@ body:has(#guide[open]){overflow:hidden}
 </style>
 </head>
 <body><main>
-<header><div class="brand"><img id="studioLogo" src="/logo.png" alt="요괴 코이코이"><h1><span data-msg="name">아카네 방송실</span></h1></div>
-<div class="headerTools"><div id="languages" role="group" aria-label="언어 선택"><button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button><button type="button" lang="ja" data-lang="ja" aria-pressed="false">日本語</button></div><button type="button" id="openGuide" aria-haspopup="dialog" data-msg="guide">사용법</button><button id="chroma" title="Esc 또는 화면 클릭으로 돌아오기"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg><span data-msg="green">초록 배경</span></button></div></header>
+<header><div class="brand"><img id="studioLogo" src="/rig/StudioLogoJA.png" alt="妖怪こいこい"><h1><span data-msg="name">アカネの配信スタジオ</span></h1></div>
+<div class="headerTools"><div id="languages" role="group" aria-label="表示言語"><button type="button" lang="ko" data-lang="ko" aria-pressed="false">한국어</button><button type="button" lang="ja" data-lang="ja" aria-pressed="true">日本語</button></div><button type="button" id="openGuide" aria-haspopup="dialog" data-msg="guide">使い方</button><button id="chroma" title="Escキーか画面のクリックで戻ります"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg><span data-msg="green">グリーンバック</span></button></div></header>
 <div class="area">
-<div class="stage"><p id="wait" role="status" data-msg="loading">아카네를 불러오고 있어요…</p><canvas id="live" width="1454" height="1334" aria-label="아카네 상반신과 표정"></canvas></div>
+<div class="stage"><p id="wait" role="status" data-msg="loading">アカネを読み込んでいます…</p><canvas id="live" width="1454" height="1334" aria-label="アカネの上半身と表情"></canvas></div>
 <div id="rail">
 <section>
-<div class="line"><h2><span data-msg="video">얼굴 추적</span></h2><small id="camStatus" role="status" data-msg="cameraIdle">카메라 꺼짐</small></div>
+<div class="line"><h2><span data-msg="video">顔トラッキング</span></h2><small id="camStatus" role="status" data-msg="cameraIdle">カメラオフ</small></div>
 <div class="line">
-<button id="cam" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="m15.5 10 6-4v12l-6-4"/></svg><span data-msg="startCamera">카메라 켜기</span></button>
-<button id="zero" disabled><span data-msg="center">정면 맞추기</span></button>
+<button id="cam" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="m15.5 10 6-4v12l-6-4"/></svg><span data-msg="startCamera">カメラをオン</span></button>
+<button id="zero" disabled><span data-msg="center">正面を設定</span></button>
 </div>
-<label for="lipSens" class="line"><span data-msg="mouth">입 벌림</span> <input type="range" min="55" max="180" step="5" value="100" id="lipSens"><output id="lipGain" for="lipSens">100%</output></label>
-<label for="turnLimit" class="line" title="정면을 기준으로 한쪽씩 돌아가는 최대 각도예요. 0°로 맞추면 좌우 회전이 멈춰요."><span data-msg="turn">좌우 회전</span> <input type="range" min="0" max="20" step="1" value="15" id="turnLimit"><output id="turnValue" for="turnLimit">±15°</output></label>
-<p><span data-msg="faceHelp">입을 가볍게 다물고 정면을 보며 ‘정면 맞추기’를 눌러주세요.</span></p>
+<label for="lipSens" class="line"><span data-msg="mouth">口の開き</span> <input type="range" min="55" max="180" step="5" value="100" id="lipSens"><output id="lipGain" for="lipSens">100%</output></label>
+<label for="turnLimit" class="line" title="正面から左右それぞれに振り向ける最大角度です。0°にすると左右の回転が止まります。"><span data-msg="turn">左右の回転</span> <input type="range" min="0" max="20" step="1" value="15" id="turnLimit"><output id="turnValue" for="turnLimit">±15°</output></label>
+<p><span data-msg="faceHelp">口を軽く閉じてカメラをまっすぐ見ながら「正面を設定」を押してください。</span></p>
 <p id="camError" class="error" role="alert" hidden></p>
 </section>
 <section>
-<div class="line"><h2><span data-msg="voice">목소리 반응</span></h2><small id="status" role="status" data-msg="demoActive">무음 시연 중</small></div>
+<div class="line"><h2><span data-msg="voice">リップシンク</span></h2><small id="status" role="status" data-msg="demoActive">無音デモ再生中</small></div>
 <div id="bar"><div id="signal"></div><div id="gate"></div></div>
 <div class="line">
-<button id="mic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg><span data-msg="micEnable">마이크 켜기</span></button>
-<button id="demo" aria-pressed="true" data-msg="stopDemo">시연 정지</button></div>
-<label for="sens" class="line"><span data-msg="sense">감도</span> <input type="range" min="0" max="100" value="50" id="sens"><output id="gain">50</output></label>
-<p><span data-msg="voiceHelp">카메라가 켜져 있으면 입술을 따라가요. 카메라를 끄면 마이크 음량에 맞춰 입을 움직여요.</span></p>
+<button id="mic" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg><span data-msg="micEnable">マイクをオン</span></button>
+<button id="demo" aria-pressed="true" data-msg="stopDemo">デモを停止</button></div>
+<label for="sens" class="line"><span data-msg="sense">感度</span> <input type="range" min="0" max="100" value="50" id="sens"><output id="gain">50</output></label>
+<p><span data-msg="voiceHelp">カメラがオンのときは唇の動きに、オフのときはマイクの音量に合わせて口が動きます。</span></p>
 <p id="problem" role="alert" hidden></p>
 </section>
-<section><h2><span data-msg="expression">표정</span></h2><div class="line"><button id="wink"><span data-msg="wink">윙크</span> <kbd>1</kbd></button><button id="laugh"><span data-msg="laugh">활짝 웃기</span> <kbd>2</kbd></button></div><div class="line"><button id="surprise"><span data-msg="surprise">깜짝</span> <kbd>3</kbd></button><button id="focus"><span data-msg="focus">집중</span> <kbd>4</kbd></button></div></section>
-<section><div class="line"><h2><span data-msg="obs">OBS 투명 배경</span></h2><small id="obsState" data-msg="connecting">연결 대기</small></div>
-<div class="line"><span id="obsURL"></span><button id="copy" data-msg="copy">주소 복사</button></div>
-<p><span data-msg="obsHelp">OBS 브라우저 소스에 이 주소를 넣고 크기를 1454 × 1334로 설정하세요. 방송 중엔 이 창을 열어 두세요.</span></p></section>
+<section><h2><span data-msg="expression">表情</span></h2><div class="line"><button id="wink"><span data-msg="wink">ウインク</span> <kbd>1</kbd></button><button id="laugh"><span data-msg="laugh">満面の笑み</span> <kbd>2</kbd></button></div><div class="line"><button id="surprise"><span data-msg="surprise">びっくり</span> <kbd>3</kbd></button><button id="focus"><span data-msg="focus">真剣な顔</span> <kbd>4</kbd></button></div></section>
+<section><div class="line"><h2><span data-msg="obs">OBS用の透過背景</span></h2><small id="obsState" data-msg="connecting">接続待ち</small></div>
+<div class="line"><span id="obsURL"></span><button id="copy" data-msg="copy">URLをコピー</button></div>
+<p><span data-msg="obsHelp">OBSの「ブラウザ」ソースにこのURLを貼り付け、幅を1454、高さを1334に設定します。配信中はこのウィンドウを開いたままにしてください。</span></p></section>
 </div></div>
-<footer><span data-msg="privacy">영상과 음성은 이 기기에서만 처리해요. 초록 배경에서는 Esc를 누르면 돌아와요.</span></footer>
+<footer><span data-msg="privacy">映像と音声はこの端末内でのみ処理されます。グリーンバックから戻るにはEscキーを押してください。</span></footer>
 </main><dialog id="guide" aria-labelledby="guideTitle">
- <div class="guideBar"><h2 id="guideTitle" data-msg="manual"></h2><button id="dismiss" autofocus data-msg="dismiss"></button></div>
+ <div class="guideBar"><h2 id="guideTitle" data-msg="manual">アカネの配信スタジオの使い方</h2><button id="dismiss" autofocus data-msg="dismiss">閉じる</button></div>
  <div class="guideBody">
-  <section><h3 data-msg="tryIt"></h3><p data-msg="tryHelp"></p></section>
-  <section><h3 data-msg="setFace"></h3><p data-msg="setHelp"></p></section>
-  <section><h3 data-msg="setObs"></h3><p data-msg="overlayHelp"></p><code id="guideURL"></code><p data-msg="placeHelp"></p></section>
-  <section><h3 data-msg="useMic"></h3><p data-msg="useMicHelp"></p></section>
-  <details><summary data-msg="faq"></summary><p data-msg="faqText"></p></details>
-  <details id="agent"><summary data-msg="ai"></summary><p data-msg="aiHelp"></p><textarea lang="ja" readonly id="prompt" aria-label="セットアップ用プロンプト">このフォルダの「アカネの配信スタジオ」を、私のパソコンで日本語で起動し、OBS Studio のプレビュー右下にアカネが動いて表示されるところまで設定・検証してください。手順の説明だけで終わらず、操作できる範囲は実行してください。
+  <section><h3 data-msg="tryIt">1　表情を試す</h3><p data-msg="tryHelp">「無音デモ」ではカメラとマイクがオフになります。操作画面で数字キーを押すと、1でウインク、2で満面の笑み、3でびっくり、4で真剣な顔になります。</p></section>
+  <section><h3 data-msg="setFace">2　カメラで正面を合わせる</h3><p data-msg="setHelp">「カメラをオン」を押し、「トラッキング中」と表示されたら、口を軽く閉じてカメラを見ながら「正面を設定」を押します。「口の開き」は100%、「左右の回転」は±15°が目安です。0°にすると左右の回転だけが止まります。</p></section>
+  <section><h3 data-msg="setObs">3　OBSの右下に配置する</h3><p data-msg="overlayHelp">OBSの「ソース」で「＋」→「ブラウザ」を選び、次のURLを入力します。幅は1454、高さは1334に設定します。</p><code id="guideURL"></code><p data-msg="placeHelp">ゲームより上のレイヤーに置き、縦横比を保って右下に移動します。1920 × 1080の画面なら表示サイズは約490 × 450です。操作画面は一つだけ開いたままにします。</p></section>
+  <section><h3 data-msg="useMic">4　マイクと配信の音声</h3><p data-msg="useMicHelp">カメラをオフにして「マイクをオン」を押すと、声の大きさで口が動きます。普段の声でメーターが黄色い線を越えるよう「感度」を調整します。声を配信に乗せるには、OBSでマイクの音声入力も設定してください。</p></section>
+  <details><summary data-msg="faq">接続できない、動きが止まるとき</summary><p data-msg="faqText">ターミナルを開いたままにし、ChromeとOSのカメラ・マイクの使用許可を確認します。OBSのURLの末尾は /overlay です。操作画面を最小化せず、見える位置に置きます。終了時はカメラとマイクをオフにして、ターミナルで Control + C を押します。</p></details>
+  <details id="agent"><summary data-msg="ai">Claude・Codexに設定を依頼する</summary><p data-msg="aiHelp">展開したフォルダを開けるエージェントに、下の文章を貼り付けます。OBSのプレビュー確認までを依頼し、配信や録画は開始しません。</p><textarea lang="ja" readonly id="prompt" aria-label="セットアップ用プロンプト">このフォルダの「アカネの配信スタジオ」を、私のパソコンで日本語で起動し、OBS Studio のプレビュー右下にアカネが動いて表示されるところまで設定・検証してください。手順の説明だけで終わらず、操作できる範囲は実行してください。
 
 1. README.md と起動用スクリプトを読み、studio/server.cjs と rig/manifest.json のあるフォルダで作業します。OS、Node.js（20以上）、Chrome、OBS Studio の有無を確認し、既存の環境を活用してください。不足分は公式配布元を使い、管理者認証・利用規約への同意・権限の許可が必要なときは私に操作を依頼してください。
 2. http://127.0.0.1:18544/hello の応答が Akane-Harukaze なら起動中のサーバーを使います。空きポートなら node studio/server.cjs で起動し、ターミナルを開いたままにします。別のアプリが使用中なら勝手に終了しないでください。カメラ用モデルがなければ同梱の手順に従ってください。
 3. Chrome で http://127.0.0.1:18544/?lang=ja を開き、操作画面は一つだけにします。すでにカメラ使用中なら再読み込みせず「日本語」を選びます。初回は「無音デモ」で表情、髪の動き、数字キー1〜4を確認します。口の開きは100%、左右の回転は±15°を目安に、既存の調整値を優先してください。
 4. OBS の既存シーンを上書きせず、テスト用シーンに「ブラウザ」ソースを作ります。URL は http://127.0.0.1:18544/overlay、幅1454、高さ1334、背景は透明です。縦横比を保ち、1920×1080なら表示幅約490、高さ約450、右端から15px、下端に揃えてください。画面サイズが違う場合も同じ比率で配置します。背景は指定したゲームのウィンドウか無地を使い、デスクトップ全体やカメラ映像を映さないでください。
 5. 「接続済み」と OBS 側の動き・透過・見切れを確認してください。本人のカメラやマイクを使う前に確認を取り、許可された場合は「カメラをオン」→ 正面を向いて口を軽く閉じる →「正面を設定」の順で案内してください。マイクだけのテストはカメラをオフにして行います。声を配信に乗せる場合は OBS の音声入力を別途確認し、二重取りを防いでください。
-6. 配信、録画、外部へのアップロードは開始しないでください。最後に、実際に確認できたこと、未確認の項目、次回の起動方法、終了方法を日本語で短く報告してください。UI を操作できない場合は、残りの手順をボタン名と設定値つきで教えてください。</textarea><button id="copyPrompt" data-msg="copyPrompt"></button></details>
+6. 配信、録画、外部へのアップロードは開始しないでください。最後に、実際に確認できたこと、未確認の項目、次回の起動方法、終了方法を日本語で短く報告してください。UI を操作できない場合は、残りの手順をボタン名と設定値つきで教えてください。</textarea><button id="copyPrompt" data-msg="copyPrompt">プロンプトをコピー</button></details>
  </div>
 </dialog>
 <script type="module" src="/app.js"></script></body></html>

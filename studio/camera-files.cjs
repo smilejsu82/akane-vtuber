@@ -14,7 +14,7 @@ async function prepareCamera() {
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
-  console.log('Google から顔トラッキング用モデルを取得します。 / 얼굴 추적 모델 다운로드');
+  console.log('Google から顔トラッキング用モデルを取得します。');
   const response = await fetch(url, {signal: AbortSignal.timeout(30000), redirect:'error'});
   if (!response.ok) throw Error('HTTP ' + response.status);
   const bytes = Buffer.from(await response.arrayBuffer());

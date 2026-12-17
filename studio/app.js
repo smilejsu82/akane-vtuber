@@ -83,7 +83,7 @@ const strings={
 const langKey='akane.harukaze.language';
 const supported=s=>s==='ko'||s==='ja';
 const param=new URL(location.href).searchParams.get('lang');
-let locale=navigator.language?.toLowerCase().startsWith('ja')?'ja':'ko';
+let locale='ja';
 try{const prev=localStorage.getItem(langKey);if(supported(prev))locale=prev}catch{}
 if(supported(param))locale=param;
 function tr(key){return strings[key][locale==='ja'?1:0]}
