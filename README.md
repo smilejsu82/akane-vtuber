@@ -22,7 +22,6 @@
 | [配信スタジオ一式](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Studio-v1.0.0.zip) | アバター、顔のトラッキング、マイクに合わせた口の動き、OBS 用の透過表示、操作ガイド |
 | [アカネの画像素材](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Resources-v1.0.0.zip) | 背景が透明な PNG 画像 94 枚と、各パーツの位置や重なり順を記録した JSON ファイル。配信スタジオ一式にも含まれます |
 | [原画・編集用 PSD・制作ツール](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-Creator-v1.0.0.zip) | 原画、レイヤー分けした PSD 2 点、パーツの組み立て用コード、Cubism 用の表情・物理演算・モーションの設定例 |
-| [3D 試作版](https://github.com/smilejsu82/akane-vtuber/releases/download/v1.0.0/Akane-3D-Experimental-v1.0.0.zip) | ブラウザで動く 3D アバターと、静止状態のモデルを書き出した GLB ファイル |
 
 配信スタジオは独自の描画方式で動きます。Live2D Cubism や VTube Studio にそのまま読み込める完成モデルは含まれていません。Cubism で使う場合は、制作用 PSD を読み込み、リギングとモデルの書き出しを行ってください。
 
